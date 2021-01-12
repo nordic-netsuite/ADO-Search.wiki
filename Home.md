@@ -66,6 +66,6 @@ Following parameters are available:
 |`pageSize`| pagseSize=-1:Unlimited, The function will try to return all data.<br>Should only be used if the caller knows the total number of records will not be large.<br> pageSize>0:Number of records per page|
 |`filters`|null,[] or [field , operator, value1,value2,..],\"AND\"/\"OR\",[..]]|
 |`returnFormat`|json/array<br>**returnFormat=json:** each record will be returned as a json structure with each property name, named after the column Label.<br>**returnFormat=array:** each record will be returned as a json structure with an array of column objects containg information about each column|
-|`include`|type\|fieldid. Only used if returnedFormat=json.<br> **type:**The field type of the returned field.<br>**fieldid:** script id of field |
+|`include`|type\|fieldid. Only used if returnedFormat=json.<br> **type:** The field type of the returned field.<br>**fieldid:** script id of field |
 |`returnDateTime`|Iso: All dates are returned in iso format. If omitted the format is the format specified for current user in preferences.|
 
