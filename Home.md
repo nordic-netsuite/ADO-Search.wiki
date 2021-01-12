@@ -33,7 +33,39 @@ The correct web address for ADO Search that should be called, can be found in Ne
 |`oauth_timestamp`|A current timestamp in Unix format.| |
 |`oauth_signature_method`|A hash algorithm that can be used to create an RFC 2104-compliant signature.|Supported choices are:<br>1. HMAC-SHA1<br> 2. HMAC-SHA256 |
 |`oauth_version`|The version of OAuth being used.|Only one value is supported: 1.0|
-|`oauth_signature`|A signature generated as described in Section 3.4 of RFC 5849, which describes the OAuth 1.0 specification: https://tools.ietf.org/html/rfc5849.| To create the signature, you need all of the other values listed in this table, among others, such as the HTTP method being used to make the call.<br>With many languages, an OAuth library is available to help you create the signature
+|`oauth_signature`|A signature generated as described in Section 3.4 of RFC 5849, which describes the OAuth 1.0 specification: https://tools.ietf.org/html/rfc5849.| To create the signature, you need all of the other values listed in this table, among others, such as the HTTP method being used to make the call.<br>With many languages, an OAuth library is available to help you create the signature|
 
 
+Example of OAuth 1.0 header:<br>
+```
+Authorization:
+OAuth realm="12345", 
+oauth_consumer_key="4a3ff6c251a55057bb1e62d8dc8998a0366e88f3a8fe735265fc425368b0f154",
+oauth_token="52cfe88fecf2e2b74e833e7dfc4cae79ff44c3ca9f696d61e2a7eac6c8357c3c",
+oauth_nonce="qUwlmPvtGCS4sHJe8F7x",
+oauth_timestamp="1462453273",
+oauth_signature_method="HMAC-SHA1", oauth_version="1.0",
+oauth_signature="8PI9lIYxUmUONjxEFJUSMD9oOmc%3D"
+```
+
+
+# The Body
+**Example 1: The tiniest form of Body with no extra filters might look like this.**
+```
+{
+	"recordType": "transaction",
+	"searchId": "customsearch_my_first_search",
+	"filters": []
+}
+```
+Following parameters are available:
+|Field |Description |
+|-------- |---------- |
+|`searchId`|id of saved search in Netsuite. The search must be Public|
+|`pageNo`|Page Number starting with 0. Used in conjuction with pageSize|
+|`pageSize`| pagseSize=-1:Unlimited, The function will try to return all data.<br>Should only be used if the caller knows the total number of records will not be large.<br> pageSize>0:Number of records per page|
+|`filters`|null,[] or [field , operator, value1,value2,..],\"AND\"/\"OR\",[..]]|
+|`returnFormat`|json/array<br>**returnFormat=json:** each record will be returned as a json structure with each property name, named after the column Label.<br>**returnFormat=array:** each record will be returned as a json structure with an array of column objects containg information about each column|
+|`include`|type\|fieldid. Only used if returnedFormat=json.<br> **type:**The field type of the returned field.<br>**fieldid:** script id of field |
+|`returnDateTime`|Iso: All dates are returned in iso format. If omitted the format is the format specified for current user in preferences.|
 
